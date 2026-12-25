@@ -10,6 +10,7 @@ AppId={{8F1CC09F-D913-478B-8934-128009F5CF42}
 AppName=SC-Cockpit
 AppVersion={#AppVersion}
 AppPublisher=2five
+SetupIconFile=..\SC-Cockpit\app.ico
 DefaultDirName={localappdata}\Programs\SC-Cockpit
 DefaultGroupName=SC-Cockpit
 PrivilegesRequired=lowest

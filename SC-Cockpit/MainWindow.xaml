@@ -4,6 +4,7 @@
         xmlns:vm="clr-namespace:SC_Cockpit.ViewModels"
         xmlns:svc="clr-namespace:SC_Cockpit.Services"
         Title="SC-Cockpit" Height="720" Width="1180"
+        Icon="app.ico"
         Foreground="#E6EDF3"
         FontFamily="Segoe UI"
         WindowStyle="None"
