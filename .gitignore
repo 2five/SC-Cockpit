@@ -1,0 +1,11 @@
+# Visual Studio and user-specific files
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build and publish output
+[Bb]in/
+[Oo]bj/
+artifacts/

@@ -1,0 +1,54 @@
+Third-party licenses and notices
+
+License and notice files below are included in third-party-licenses/.
+These components have their own terms, separate from 2five's code.
+
+Star Citizen SDK telemetry schemas
+Copyright Cloud Imperium Games
+Files: SC-Cockpit/Protos/sc/game/telemetry/v1/api.proto and types.proto
+Both files are byte-for-byte identical (SHA-256) to the official Star Citizen
+SDK sc-5.0.4 release. This comparison does not establish how the local copies
+were originally obtained. No modifications were found relative to that release.
+Source: https://github.com/cig-oss/starcitizen-sdk/tree/sc-5.0.4
+Schema revisions: https://github.com/cig-oss/starcitizen-sdk/blob/sc-5.0.4/SDK_VERSION.md
+Terms: third-party-licenses/star-citizen-sdk-license.txt
+Notice: third-party-licenses/star-citizen-sdk-notice.txt
+
+The SDK terms restrict use to free, noncommercial Star Citizen projects and
+impose additional conditions, including for tools connecting to the game.
+PolyForm applies only to code authored by 2five and does not replace the SDK
+terms or establish compliance with them. Review all applicable conditions,
+including those for telemetry and security, before publication or distribution.
+The upstream SDK notice also describes the Telemetry Viewer and assets, which
+are not included in SC-Cockpit.
+
+CommunityToolkit.Mvvm 8.4.2 - MIT
+.NET Foundation and Contributors
+Source: https://github.com/CommunityToolkit/dotnet/tree/35dfe7b12da0e64384bfaec7ebc0883196a89f9f
+License: third-party-licenses/communitytoolkit-license.md
+Notices: third-party-licenses/communitytoolkit-third-party-notices.txt
+
+Google.Protobuf 3.37.1 - BSD-3-Clause
+Copyright Google Inc.
+Source: https://github.com/protocolbuffers/protobuf/tree/cd9ea386b0feb3983d4e9ea59bd5c07bd36f8183
+License: third-party-licenses/protobuf-license.txt
+
+Grpc.Core.Api, Grpc.Net.Client and Grpc.Net.Common 2.85.0 - Apache-2.0
+Copyright 2019 The gRPC Authors
+Source: https://github.com/grpc/grpc-dotnet/tree/a7767e28a2c2f4e89a17e9efb95f75e8a82637d0
+License: third-party-licenses/grpc-dotnet-license.txt
+
+Microsoft.Extensions.DependencyInjection.Abstractions and
+Microsoft.Extensions.Logging.Abstractions 8.0.1 - MIT
+.NET Foundation and Contributors
+Source: https://github.com/dotnet/runtime/tree/9f4b1f5d664afdfc80e1508ab7ed099dff210fbd
+License: third-party-licenses/dotnet-license.txt
+Notices: third-party-licenses/dotnet-third-party-notices.txt
+
+Build-only dependency: Grpc.Tools 2.86.0 - Apache-2.0
+Copyright 2018 The gRPC Authors
+Source: https://github.com/grpc/grpc/tree/a7de7690dfd1a3d94cf77d36399b18f35cf94052
+License and notices: third-party-licenses/grpc-tools-license.txt
+
+A self-contained build includes additional .NET runtime components; their
+licenses and notices must also be reviewed and supplied when applicable.

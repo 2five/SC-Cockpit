@@ -1,0 +1,292 @@
+﻿<Window x:Class="SC_Cockpit.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:SC_Cockpit.ViewModels"
+        xmlns:svc="clr-namespace:SC_Cockpit.Services"
+        Title="SC-Cockpit" Height="720" Width="1180"
+        Foreground="#E6EDF3"
+        FontFamily="Segoe UI"
+        WindowStyle="None"
+        ResizeMode="CanResizeWithGrip"
+        Background="#0D1117"
+        MouseLeftButtonDown="Window_MouseLeftButtonDown"
+        KeyDown="Window_KeyDown">
+
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="0"
+                      CornerRadius="0"
+                      GlassFrameThickness="0"
+                      NonClientFrameEdges="None"
+                      UseAeroCaptionButtons="False"
+                      ResizeBorderThickness="6,0,6,6" />
+    </WindowChrome.WindowChrome>
+
+    <Window.Resources>
+        <!-- Modernes dunkles ComboBox-Item -->
+        <Style x:Key="DarkComboBoxItem" TargetType="ComboBoxItem">
+            <Setter Property="Foreground" Value="#E6EDF3"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Padding" Value="10,7"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBoxItem">
+                        <Border x:Name="ItemBorder"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="4"
+                                Margin="2,1"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsHighlighted" Value="True">
+                                <Setter TargetName="ItemBorder" Property="Background" Value="#1F6FEB"/>
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="ItemBorder" Property="Background" Value="#263445"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Moderne dunkle ComboBox -->
+        <Style x:Key="DarkComboBox" TargetType="ComboBox">
+            <Setter Property="Foreground" Value="#E6EDF3"/>
+            <Setter Property="Background" Value="#161B22"/>
+            <Setter Property="BorderBrush" Value="#30363D"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="ItemContainerStyle" Value="{StaticResource DarkComboBoxItem}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBox">
+                        <Grid>
+                            <ToggleButton Focusable="False"
+                                          IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                                          ClickMode="Press"
+                                          Cursor="Hand">
+                                <ToggleButton.Template>
+                                    <ControlTemplate TargetType="ToggleButton">
+                                        <Border x:Name="Bd"
+                                                Background="#161B22"
+                                                BorderBrush="#30363D"
+                                                BorderThickness="1"
+                                                CornerRadius="6">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="26"/>
+                                                </Grid.ColumnDefinitions>
+                                                <Path Grid.Column="1"
+                                                      Data="M 0 0 L 4 4 L 8 0"
+                                                      Stroke="#8B949E"
+                                                      StrokeThickness="1.6"
+                                                      HorizontalAlignment="Center"
+                                                      VerticalAlignment="Center"/>
+                                            </Grid>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="Bd" Property="BorderBrush" Value="#58A6FF"/>
+                                            </Trigger>
+                                            <Trigger Property="IsChecked" Value="True">
+                                                <Setter TargetName="Bd" Property="BorderBrush" Value="#58A6FF"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </ToggleButton.Template>
+                            </ToggleButton>
+
+                            <ContentPresenter IsHitTestVisible="False"
+                                              Margin="10,0,28,0"
+                                              VerticalAlignment="Center"
+                                              HorizontalAlignment="Left"
+                                              Content="{TemplateBinding SelectionBoxItem}"
+                                              ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"/>
+
+                            <Popup x:Name="PART_Popup"
+                                   Placement="Bottom"
+                                   IsOpen="{TemplateBinding IsDropDownOpen}"
+                                   AllowsTransparency="True"
+                                   Focusable="False"
+                                   PopupAnimation="Fade">
+                                <Border Background="#161B22"
+                                        BorderBrush="#30363D"
+                                        BorderThickness="1"
+                                        CornerRadius="6"
+                                        Margin="0,4,0,0"
+                                        Padding="2"
+                                        MinWidth="{TemplateBinding ActualWidth}">
+                                    <ScrollViewer MaxHeight="260" VerticalScrollBarVisibility="Auto">
+                                        <StackPanel IsItemsHost="True"/>
+                                    </ScrollViewer>
+                                </Border>
+                            </Popup>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Moderner Toggle-Switch für Auto-Switch -->
+        <Style x:Key="ToggleSwitchCheckBox" TargetType="CheckBox">
+            <Setter Property="Foreground" Value="#C9D1D9"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="CheckBox">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Border x:Name="Track"
+                                    Width="36" Height="20"
+                                    CornerRadius="10"
+                                    Background="#21262D"
+                                    BorderBrush="#30363D"
+                                    BorderThickness="1"
+                                    Margin="0,0,8,0">
+                                <Border x:Name="Thumb"
+                                        Width="14" Height="14"
+                                        CornerRadius="7"
+                                        Background="#8B949E"
+                                        HorizontalAlignment="Left"
+                                        Margin="2,0,0,0"/>
+                            </Border>
+                            <ContentPresenter VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Track" Property="Background" Value="#1F6FEB"/>
+                                <Setter TargetName="Track" Property="BorderBrush" Value="#58A6FF"/>
+                                <Setter TargetName="Thumb" Property="Background" Value="White"/>
+                                <Setter TargetName="Thumb" Property="HorizontalAlignment" Value="Right"/>
+                                <Setter TargetName="Thumb" Property="Margin" Value="0,0,2,0"/>
+                                <Setter Property="Foreground" Value="#E6EDF3"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Track" Property="BorderBrush" Value="#58A6FF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Window.DataContext>
+        <vm:MainViewModel />
+    </Window.DataContext>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="52"/>
+            <!-- Top-Bar -->
+            <RowDefinition Height="*"/>
+            <!-- Dynamisches Widget-Board -->
+            <RowDefinition Height="26"/>
+            <!-- Dezente Statusleiste unten -->
+        </Grid.RowDefinitions>
+
+        <!-- TOP-BAR -->
+        <Border Grid.Row="0" Background="#12171D" BorderBrush="#263445" BorderThickness="0,0,0,1" Padding="12,0">
+            <DockPanel LastChildFill="False">
+                <!-- Links: Titel + Profil-Auswahl + Auto-Switch -->
+                <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="SC-COCKPIT" FontWeight="Bold" FontSize="15" Foreground="#58A6FF"
+                               VerticalAlignment="Center" Margin="0,0,16,0"/>
+
+                    <ComboBox Style="{StaticResource DarkComboBox}"
+                              ItemsSource="{Binding Profiles}"
+                              SelectedItem="{Binding ActiveProfile}"
+                              Width="180" Height="30"
+                              VerticalContentAlignment="Center"
+                              Margin="0,0,14,0">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Name}"/>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+
+                    <CheckBox Style="{StaticResource ToggleSwitchCheckBox}"
+                              Content="{Binding [Top_AutoSwitch], Source={x:Static svc:LocalizationService.Current}}"
+                              IsChecked="{Binding AutoSwitchEnabled}"
+                              Foreground="#E6EDF3"
+                              VerticalAlignment="Center"
+                              Margin="0,0,12,0"/>
+                </StackPanel>
+
+                <!-- Rechts: Edit-Mode, Optionen & Custom Window-Buttons -->
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button x:Name="EditModeButton"
+                            Content="{Binding [Top_Edit], Source={x:Static svc:LocalizationService.Current}}"
+                            Command="{Binding ToggleEditModeCommand}"
+                            Padding="14,6" Margin="0,0,8,0"
+                            Background="#21262D" Foreground="#E6EDF3" BorderBrush="#30363D"/>
+
+                    <Button Content="{Binding [Top_Options], Source={x:Static svc:LocalizationService.Current}}"
+                            Click="OpenOptions_Click"
+                            Padding="14,6"
+                            Background="#21262D" Foreground="#E6EDF3" BorderBrush="#30363D"/>
+
+                    <Border Width="1" Background="#30363D" Margin="8,4,8,4"/>
+
+                    <Button Content="—"
+                            Width="32" Height="28"
+                            Margin="0,0,4,0"
+                            Background="Transparent"
+                            Foreground="#C9D1D9"
+                            BorderThickness="0"
+                            FontSize="13"
+                            Cursor="Hand"
+                            ToolTip="{Binding [Tip_Minimize], Source={x:Static svc:LocalizationService.Current}}"
+                            Click="Minimize_Click"/>
+
+                    <Button x:Name="FullscreenButton"
+                            Content="⛶"
+                            Width="32" Height="28"
+                            Margin="0,0,4,0"
+                            Background="Transparent"
+                            Foreground="#C9D1D9"
+                            BorderThickness="0"
+                            FontSize="14"
+                            Cursor="Hand"
+                            ToolTip="{Binding [Tip_FullscreenOn], Source={x:Static svc:LocalizationService.Current}}"
+                            Click="ToggleFullscreen_Click"/>
+
+                    <Button Content="✕"
+                            Width="32" Height="28"
+                            Background="Transparent"
+                            Foreground="#F85149"
+                            BorderThickness="0"
+                            FontSize="13"
+                            FontWeight="Bold"
+                            Cursor="Hand"
+                            ToolTip="{Binding [Tip_Close], Source={x:Static svc:LocalizationService.Current}}"
+                            Click="Close_Click"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- DYNAMISCHES WIDGET-BOARD -->
+        <Grid x:Name="BoardGrid" Grid.Row="1" Margin="12"/>
+
+        <!-- STATUSLEISTE -->
+        <Border Grid.Row="2" Background="#0D1117" BorderBrush="#1F2933" BorderThickness="0,1,0,0" Padding="12,0">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Left"
+                           Text="{Binding ConnectionState}"
+                           Foreground="#D29922" FontSize="11" VerticalAlignment="Center"/>
+
+                <TextBlock DockPanel.Dock="Right"
+                           Text="{Binding LastActionResult}"
+                           Foreground="#8B949E" FontSize="11" VerticalAlignment="Center"/>
+
+                <TextBlock x:Name="AppVersionText"
+                           DockPanel.Dock="Right"
+                           Foreground="#8B949E" FontSize="11"
+                           Margin="0,0,16,0" VerticalAlignment="Center"/>
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>

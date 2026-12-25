@@ -1,0 +1,44 @@
+﻿<UserControl x:Class="SC_Cockpit.Controls.RadialGauge"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Name="Root">
+    <Border Background="#12171D" CornerRadius="10" Padding="8" Margin="4">
+        <Viewbox Stretch="Uniform">
+            <Grid Width="100" Height="116">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="88"/>
+                    <RowDefinition Height="28"/>
+                </Grid.RowDefinitions>
+
+                <!-- Ring + Icon/Text in der Mitte -->
+                <Grid Grid.Row="0" Width="86" Height="86" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <!-- Hintergrund-Spur -->
+                    <Path x:Name="TrackPath"
+                          Stroke="#2A323D" StrokeThickness="6"
+                          StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+
+                    <!-- Aktiver Fortschritts-Ring -->
+                    <Path x:Name="ValuePath"
+                          Stroke="{Binding RingColor, ElementName=Root}"
+                          StrokeThickness="6"
+                          StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+
+                    <!-- Icon oder Text in der Mitte -->
+                    <ContentPresenter Content="{Binding CenterContent, ElementName=Root}"
+                                      HorizontalAlignment="Center"
+                                      VerticalAlignment="Center"/>
+                </Grid>
+
+                <!-- Wert darunter (z. B. "100%") -->
+                <TextBlock Grid.Row="1"
+                           Text="{Binding DisplayText, ElementName=Root}"
+                           Foreground="#E6EDF3"
+                           FontFamily="Consolas"
+                           FontSize="15"
+                           FontWeight="Bold"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"/>
+            </Grid>
+        </Viewbox>
+    </Border>
+</UserControl>
