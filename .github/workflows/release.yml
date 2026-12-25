@@ -86,5 +86,6 @@ jobs:
           $setup = "artifacts\SC-Cockpit-Setup-$env:APP_VERSION-win-x64.exe"
           gh api --method POST "repos/$env:GITHUB_REPOSITORY/git/refs" -f "ref=refs/tags/$tag" -f "sha=$env:GITHUB_SHA"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          gh release create $tag $setup --verify-tag --title "SC-Cockpit $tag" --generate-notes
+          $disclaimer = 'SC-Cockpit is an unofficial, independent community project and is not affiliated with, endorsed by, or supported by Roberts Space Industries (RSI) or Cloud Imperium Games (CIG).'
+          gh release create $tag $setup --verify-tag --title "SC-Cockpit $tag" --notes $disclaimer --generate-notes
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

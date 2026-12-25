@@ -2,7 +2,7 @@
 
 **SC-Cockpit** is a native Windows desktop application built with .NET 10 and WPF that serves as an interactive touch MFD (Multi-Function Display) and telemetry dashboard for **Star Citizen**. It is designed to run either on a secondary touch device/laptop over your local network or directly on a local secondary touch monitor.
 
-SC-Cockpit is an unofficial community project and is not affiliated with or endorsed by Cloud Imperium Games. Star Citizen and related marks belong to their respective owners.
+SC-Cockpit is an unofficial, independent community project and is not affiliated with, endorsed by, or supported by Roberts Space Industries (RSI) or Cloud Imperium Games (CIG). Star Citizen and related marks belong to their respective owners.
 
 ---
 
@@ -87,9 +87,19 @@ Setup installs for the current Windows user without administrator rights. You ca
 
 ## Configuration & Data
 
-SC-Cockpit stores all user data locally in `%AppData%\SC-Cockpit\`:
+SC-Cockpit stores its settings locally in `%AppData%\SC-Cockpit\`:
 - `settings.json` – Language, connection mode, host/port, and DPAPI-encrypted passphrase.
 - `layout.json` – Custom profiles, grid dimensions, and widget definitions.
+
+The app receives telemetry from the configured Star Citizen service to display the dashboard and select profiles. Telemetry is processed in memory; the app does not save a telemetry history. In external mode, the passphrase and telemetry travel unencrypted between the game PC and the device running SC-Cockpit and may be readable by others on the network.
+
+Settings and layouts remain on the device until removed, including after uninstalling. To delete them and the saved passphrase, close the app and delete `%AppData%\SC-Cockpit\`. The app uses defaults on its next start and recreates files as needed.
+
+---
+
+## Support & Privacy
+
+For technical support, open a [GitHub issue](https://github.com/2five/SC-Cockpit/issues). Issues are public; do not include passphrases or personal information. For privacy questions, email [gwsascha@online.de](mailto:gwsascha@online.de).
 
 ---
 
